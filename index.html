@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portafolio de diseño | Phuyu</title>
+<meta name="description" content="Demos de diseño web creadas por Phuyu.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{--accent:#22d3ee;--nav:#05070de6;--menu:#05070d;--menu-ink:#f4f6fb}
+body{font-family:Manrope,sans-serif;background:#05070d;color:#f4f6fb}
+h1,h2,.logo{font-family:"Space Grotesk",sans-serif;line-height:1.1}
+h1{font-size:clamp(40px,7vw,84px)}
+.grad{background:linear-gradient(100deg,#8b7bff,#22d3ee 55%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{padding:160px 0 40px;text-align:center;background:radial-gradient(circle at 50% 0,#6d5efc40,transparent 60%)}
+.hero p{color:#97a1bd;max-width:560px;margin:18px auto 0;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:30px}
+.work{display:block;border-radius:22px;overflow:hidden;background:#0d1224;border:1px solid #94a3b822;transition:transform .2s,border-color .3s}
+.work:hover{border-color:#8b7bff}
+.ph{overflow:hidden}.work img{width:100%;height:300px;object-fit:cover;transition:.8s}.work:hover img{transform:scale(1.08)}
+.txt{padding:24px}.txt p{color:#97a1bd}
+</style>
+</head>
+<body>
+<div class="progress"></div>
+<header class="nav"><div class="wrap"><a class="logo" href="https://phuyu.online">Phuyu<span class="grad">.online</span></a></div></header>
+<section class="hero"><div class="wrap">
+  <h1 class="rise">Diseños que <span class="grad">hacen crecer</span></h1>
+  <p class="rise" style="--d:.15s">Demos de concepto con negocios ficticios, para que veas cómo podría verse la web del tuyo.</p>
+</div></section>
+<section><div class="wrap grid">
+  <a class="work" href="dental/" data-reveal data-tilt><div class="ph"><img src="dental/img/dentist-hero.jpg" alt="Demo dental"></div><div class="txt"><h2>SmileCare Dental</h2><p>Clínica dental · reserva de citas y comparador interactivo</p></div></a>
+  <a class="work" href="restaurante/" data-reveal data-tilt style="--d:.1s"><div class="ph"><img src="restaurante/img/hero.jpg" alt="Demo restaurante"></div><div class="txt"><h2>Brasa Andina</h2><p>Restaurante · carta por categorías y reservas</p></div></a>
+  <a class="work" href="gimnasio/" data-reveal data-tilt><div class="ph"><img src="gimnasio/img/hero.jpg" alt="Demo gimnasio" loading="lazy"></div><div class="txt"><h2>Pulso Fit</h2><p>Gimnasio · horarios, planes y calculadora de IMC</p></div></a>
+  <a class="work" href="inmobiliaria/" data-reveal data-tilt style="--d:.1s"><div class="ph"><img src="inmobiliaria/img/hero.jpg" alt="Demo inmobiliaria" loading="lazy"></div><div class="txt"><h2>Casa Nova</h2><p>Inmobiliaria · catálogo filtrable y calculadora de cuota</p></div></a>
+</div></section>
+<footer class="demo">© Phuyu · Fotos de bancos de imágenes libres</footer>
+<script src="assets/anim.js"></script>
+</body>
+</html>

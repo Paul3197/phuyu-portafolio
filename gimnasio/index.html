@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulso Fit | Demo de Phuyu</title>
+<meta name="description" content="Demo de landing para un gimnasio ficticio.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{--accent:#c8ff2e;--nav:#0a0a0ae6;--menu:#0a0a0a;--menu-ink:#fff}
+body{font-family:Barlow,sans-serif;background:#0a0a0a;color:#f2f2f2}
+h1,h2,h3,.logo,.num{font-family:Anton,sans-serif;text-transform:uppercase;font-weight:400;line-height:1}
+h1{font-size:clamp(64px,13vw,180px)}h2{font-size:clamp(42px,6.5vw,86px);margin-bottom:38px}h3{font-size:30px}
+.lime{color:var(--accent)}.outline{color:transparent;-webkit-text-stroke:2px #fff}
+.logo{font-size:28px}
+.btn{display:inline-block;background:var(--accent);color:#0a0a0a;border:0;padding:14px 34px;font-weight:600;text-transform:uppercase;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:.25s}
+.btn:hover{transform:scale(1.07);background:#fff}
+.hero{min-height:100vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;padding:140px 0 70px}
+.hero .bg{position:absolute;inset:-10% 0;background:url(img/hero.jpg) center/cover;filter:grayscale(1) brightness(.42)}
+.hero .wrap{position:relative}
+.slide{display:block;animation:slide 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slide{from{opacity:0;transform:translateX(-120px) skewX(12deg)}}
+.pulse{width:min(620px,100%);height:70px;margin:12px 0 22px}
+.pulse path{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:900;animation:beat 2.6s linear infinite}
+@keyframes beat{from{stroke-dashoffset:900}to{stroke-dashoffset:-900}}
+.marquee{background:var(--accent);color:#0a0a0a;font:400 34px Anton,sans-serif;text-transform:uppercase;padding:10px 0;transform:rotate(-2deg) scale(1.04);position:relative}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.train{position:relative;height:440px;overflow:hidden}
+.train img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:.6s}
+.train:hover img{filter:none;transform:scale(1.08)}
+.train div{position:absolute;inset:auto 0 0;padding:26px;background:linear-gradient(transparent,#000d)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{background:#191919;color:#fff;border:0;padding:10px 24px;cursor:pointer;font-weight:600}
+.tabs button.on{background:var(--accent);color:#0a0a0a}
+.row{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:20px;border-bottom:1px solid #fff2;transition:.25s}
+.row[hidden]{display:none}.row:hover{background:var(--accent);color:#0a0a0a;padding-left:34px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.imc{background:#141414;padding:36px;border-left:6px solid var(--accent)}
+.imc label{display:flex;justify-content:space-between;margin-top:18px}
+.imc input{width:100%;accent-color:var(--accent)}
+.num{font-size:88px;color:var(--accent);margin-top:14px}
+.plan{background:#141414;padding:36px;border:2px solid transparent;transition:transform .2s,border-color .3s}
+.plan:hover,.plan.best{border-color:var(--accent)}
+.plan .num{font-size:64px}.plan ul{list-style:"▸ ";padding-left:18px;margin:18px 0 26px}
+@media(max-width:820px){.two{grid-template-columns:1fr}.row{grid-template-columns:80px 1fr}.row span:last-child{grid-column:2}}
+</style>
+</head>
+<body>
+<div class="progress"></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#">Pulso<span class="lime">Fit</span></a>
+  <button class="menu" aria-label="Menú">☰</button>
+  <ul><li><a href="#entrena">Entrena</a></li><li><a href="#horarios">Horarios</a></li><li><a href="#imc">Tu IMC</a></li><li><a href="#planes">Planes</a></li><li><a class="btn" href="#planes">Inscríbete</a></li></ul>
+</div></header>
+
+<section class="hero">
+  <div class="bg" data-parallax="0.25"></div>
+  <div class="wrap">
+    <h1><span class="slide">Supera</span><span class="slide outline" style="animation-delay:.15s">tu propio</span><span class="slide lime" style="animation-delay:.3s">límite</span></h1>
+    <svg class="pulse" viewBox="0 0 600 70" aria-hidden="true"><path d="M0 35H190l18-26 24 52 22-60 20 48 14-14H600"/></svg>
+    <a class="btn rise" style="--d:.6s" href="#planes">Clase de prueba gratis</a>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Fuerza ✱</span><span>Funcional ✱</span><span>Box ✱</span><span>Cardio ✱</span><span>Sin excusas ✱</span>
+  <span>Fuerza ✱</span><span>Funcional ✱</span><span>Box ✱</span><span>Cardio ✱</span><span>Sin excusas ✱</span>
+</div></div>
+
+<section id="entrena"><div class="wrap">
+  <h2 data-reveal="left">Elige tu <span class="lime">batalla</span></h2>
+  <div class="cards">
+    <article class="train" data-reveal><img src="img/pesas.jpg" alt="Levantamiento de pesas" loading="lazy"><div><h3>Fuerza</h3><p>Técnica y progresión de cargas.</p></div></article>
+    <article class="train" data-reveal style="--d:.12s"><img src="img/funcional.jpg" alt="Clase funcional" loading="lazy"><div><h3>Funcional</h3><p>Resistencia y movilidad en grupo.</p></div></article>
+    <article class="train" data-reveal style="--d:.24s"><img src="img/box.jpg" alt="Guantes de box" loading="lazy"><div><h3>Box</h3><p>Coordinación, potencia y cardio.</p></div></article>
+  </div>
+</div></section>
+
+<section id="horarios"><div class="wrap" data-reveal>
+  <h2>Horarios</h2>
+  <div class="tabs" data-tabs="#clases"><button class="on" data-f="all">Todas</button><button data-f="f">Fuerza</button><button data-f="u">Funcional</button><button data-f="b">Box</button></div>
+  <div id="clases">
+    <div class="row" data-cat="u"><b>06:00</b><span>Funcional matutino</span><span>Lun · Mié · Vie</span></div>
+    <div class="row" data-cat="f"><b>08:00</b><span>Fuerza inicial</span><span>Mar · Jue</span></div>
+    <div class="row" data-cat="b"><b>17:00</b><span>Box técnico</span><span>Lun · Mié</span></div>
+    <div class="row" data-cat="f"><b>19:00</b><span>Fuerza avanzada</span><span>Lun a Vie</span></div>
+    <div class="row" data-cat="u"><b>20:00</b><span>HIIT nocturno</span><span>Mar · Jue</span></div>
+  </div>
+</div></section>
+
+<section id="imc"><div class="wrap two">
+  <div data-reveal="left"><h2>Conoce tu <span class="lime">punto de partida</span></h2><p>Mueve los controles. El índice de masa corporal es solo una referencia general y no reemplaza una evaluación profesional.</p></div>
+  <div class="imc" data-reveal="right">
+    <label for="peso">Peso <b id="vp"></b></label><input id="peso" type="range" min="40" max="150" value="70">
+    <label for="talla">Talla <b id="vt"></b></label><input id="talla" type="range" min="140" max="205" value="170">
+    <div class="num" id="res" aria-live="polite"></div><b id="cat"></b>
+  </div>
+</div></section>
+
+<section id="planes"><div class="wrap">
+  <h2 data-reveal>Planes <span class="lime">sin letra chica</span></h2>
+  <div class="cards">
+    <div class="plan" data-reveal data-tilt><h3>Básico</h3><div class="num">S/ 89</div>al mes<ul><li>Sala de máquinas</li><li>Horario libre</li></ul><a class="btn" href="#" data-demo>Lo quiero</a></div>
+    <div class="plan best" data-reveal data-tilt><h3>Total</h3><div class="num">S/ 139</div>al mes<ul><li>Máquinas y clases</li><li>Rutina personalizada</li></ul><a class="btn" href="#" data-demo>Lo quiero</a></div>
+    <div class="plan" data-reveal data-tilt><h3>Trimestral</h3><div class="num">S/ 359</div>cada 3 meses<ul><li>Todo el plan Total</li><li>Evaluación mensual</li></ul><a class="btn" href="#" data-demo>Lo quiero</a></div>
+  </div>
+</div></section>
+
+<footer class="demo">Pulso Fit es un negocio ficticio. Demo de diseño creada por <a href="https://phuyu.online">Phuyu</a> · <a href="../">Ver portafolio</a></footer>
+<script src="../assets/anim.js"></script>
+<script>
+const p = peso, t = talla;
+function imc(){
+  const v = p.value / (t.value / 100) ** 2;
+  vp.textContent = p.value + " kg"; vt.textContent = t.value + " cm";
+  res.textContent = v.toFixed(1);
+  cat.textContent = v < 18.5 ? "Bajo peso" : v < 25 ? "Rango saludable" : v < 30 ? "Sobrepeso" : "Obesidad";
+}
+p.oninput = t.oninput = imc; imc();
+</script>
+</body>
+</html>
