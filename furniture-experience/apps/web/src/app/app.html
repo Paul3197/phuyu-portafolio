@@ -1,0 +1,51 @@
+<a
+  href="#contenido"
+  class="print:hidden sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-white focus:p-2"
+  >Saltar al contenido</a
+>
+<header
+  class="print:hidden sticky top-0 z-10 border-b border-brand-100 bg-brand-50/95 backdrop-blur"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+    <a routerLink="/" class="font-display text-xl tracking-[0.25em]">NÓRDICA CASA</a>
+    <button
+      type="button"
+      class="rounded border border-brand-300 px-3 py-1 text-sm md:hidden"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="menu"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      Menú
+    </button>
+    <nav
+      id="menu"
+      class="absolute left-0 right-0 top-full flex-col gap-4 border-b border-brand-100 bg-brand-50 p-4 text-sm md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0"
+      [class.flex]="menuOpen()"
+      [class.hidden]="!menuOpen()"
+      (click)="menuOpen.set(false)"
+    >
+      <a routerLink="/" routerLinkActive="underline" [routerLinkActiveOptions]="{ exact: true }"
+        >Inicio</a
+      >
+      <a routerLink="/catalogo" routerLinkActive="underline">Catálogo</a>
+      <a routerLink="/disenador" routerLinkActive="underline">Diseñador</a>
+      <a routerLink="/cotizacion" routerLinkActive="underline"
+        >Cotización
+        @if (draft.lines().length > 0) {
+          <span class="ml-1 rounded-full bg-brand-900 px-2 text-xs text-white">{{
+            draft.lines().length
+          }}</span>
+        }
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" class="mx-auto min-h-[70vh] max-w-6xl px-4 py-8">
+  <router-outlet />
+</main>
+
+<footer class="print:hidden border-t border-brand-100 py-8 text-center text-sm text-brand-600">
+  <p>© NÓRDICA CASA — marca ficticia de demostración.</p>
+  <p class="mt-1">Precios referenciales; las imágenes son ilustraciones aproximadas.</p>
+</footer>

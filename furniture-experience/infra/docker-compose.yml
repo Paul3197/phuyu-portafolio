@@ -1,0 +1,14 @@
+# Alternativa para equipos con Docker. Uso: docker compose --env-file ../.env up -d
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: furniture
+      POSTGRES_DB: furniture
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?definir en .env}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
